@@ -6,12 +6,12 @@ include "includes/navbar.php";
     <section>
         <div class="container section-title">
             <span>About Us</span>
-            <h2>Fresh Harvest Fruits & Juice Ltd is your partner for healthy, farm-fresh produce.</h2>
+            <h2> KEITT EXPORTERS LTD is your partner for healthy, farm-fresh produce.</h2>
         </div>
         <div class="grid grid-2">
             <div class="card card-vertical">
                 <h3>Our mission</h3>
-                <p>Fresh Harvest delivers premium fruits and cold-pressed juices that help families, businesses and communities stay vibrant and energized. We partner with local farms to bring fresh, sustainable produce to your table with fast, reliable delivery.</p>
+                <p> KEITT EXPORTERS LTD delivers premium fruits and cold-pressed juices that help families, businesses and communities stay vibrant and energized. We partner with local farms to bring fresh, sustainable produce to your table with fast, reliable delivery.</p>
                 <h3>What we believe</h3>
                 <ul class="card-list">
                     <li>Quality ingredients grown with care.</li>

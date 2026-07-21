@@ -4,8 +4,7 @@ include 'includes/header.php';
 include 'includes/navbar.php';
 
 $search = "";
-
-$search = mysqli_real_escape_string($conn, $_GET['search']);
+$search = isset($_GET['search']) ? trim($_GET['search']) : '';
 
 $sql = "
 SELECT p.*, c.category_name

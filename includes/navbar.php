@@ -1,7 +1,15 @@
 <?php $cart_count = array_sum($_SESSION['cart'] ?? []); ?>
 <nav class="main-nav">
+    <div class="logo">
+    <a href="<?= $root_url ?>/index.php">
+        <img src="<?= $root_url ?>/assets/images/logo.png"
+             alt="Fresh Harvest Logo"
+             class="site-logo">
+
+        <span> KEITT EXPORTERS LTD</span>
+    </a>
+</div>
     <div class="container nav">
-        <a class="logo" href="<?php echo $root_url; ?>/index.php">🍎 FreshHarvest</a>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
             <i class="fas fa-bars"></i>
         </button>

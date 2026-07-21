@@ -54,8 +54,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="card card-vertical dark-block">
                 <h3>Contact details</h3>
                 <p><strong>Phone:</strong> +1 234 567 890</p>
-                <p><strong>Email:</strong> hello@freshharvest.com</p>
-                <p><strong>Address:</strong> 122 Orchard Road, Greenfield, CA</p>
+                <p><strong>Email:</strong> hello@ KEITT EXPORTERS LTD.com</p>
+                <p><strong>Address:</strong> 122 Thika Road, Greenfield, CA</p>
                 <p><strong>Hours:</strong> Mon - Fri, 7:00 AM - 10:00 PM</p>
                 <div class="card-list">
                     <li>Wholesale inquiries</li>

@@ -1,7 +1,7 @@
 ﻿<footer class="footer">
     <div class="container footer-top">
         <div>
-            <h3>FreshHarvest</h3>
+            <h3> KEITT EXPORTERS LTD</h3>
             <p>Premium fruits, handcrafted juices, fast delivery and business-ready supply solutions for hotels, retail and events.</p>
         </div>
         <div>
@@ -17,7 +17,7 @@
         <div>
             <h3>Contact</h3>
             <p>Phone: +254742527776</p>
-            <p>Email: hello@freshharvest.com</p>
+            <p>Email: hello@ KEITT EXPORTERS LTD.com</p>
             <p>WhatsApp: +254757258924
             </p>
             <p>Mon - Fri: 7:00 AM - 10:00 PM</p>
@@ -33,12 +33,13 @@
         </div>
     </div>
     <div class="footer-bottom">
-        <p>© 2026 Fresh Harvest Fruits & Juice Ltd. All rights reserved.</p>
+        <p>© 2026 KEITT EXPORTERS LTD. All rights reserved.</p>
     </div>
 </footer>
 <div class="floating-chat" onclick="openWhatsApp()" title="Chat on WhatsApp">
     <i class="fab fa-whatsapp"></i>
 </div>
 </div>
+<script src="assets/js/search.js"></script>
 </body>
 </html>

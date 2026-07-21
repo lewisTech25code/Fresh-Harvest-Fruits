@@ -21,7 +21,7 @@ include "includes/navbar.php";
     <section>
         <div class="container section-title">
             <span>How it works</span>
-            <h2>Fresh Harvest makes ordering fruit and juice simple.</h2>
+            <h2> KEITT EXPORTERS LTD makes ordering fruit and juice simple.</h2>
         </div>
         <div class="grid grid-3">
             <div class="card card-vertical">

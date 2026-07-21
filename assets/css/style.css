@@ -697,3 +697,128 @@ textarea {
         display: inline-flex;
     }
 }
+.search-area{
+
+position:relative;
+
+width:380px;
+
+}
+
+.search-area input{
+
+width:100%;
+
+padding:11px 15px;
+
+border-radius:30px;
+
+border:1px solid #ddd;
+
+outline:none;
+
+}
+
+#searchResults{
+
+display:none;
+
+position:absolute;
+
+top:48px;
+
+left:0;
+
+width:100%;
+
+background:#fff;
+
+border-radius:10px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.15);
+
+z-index:999;
+
+max-height:450px;
+
+overflow-y:auto;
+
+}
+
+.search-item{
+
+display:flex;
+
+align-items:center;
+
+padding:12px;
+
+border-bottom:1px solid #eee;
+
+}
+
+.search-item img{
+
+width:60px;
+
+height:60px;
+
+border-radius:8px;
+
+object-fit:cover;
+
+margin-right:12px;
+
+}
+
+.search-details{
+
+flex:1;
+
+}
+
+.search-details h5{
+
+margin:0;
+
+font-size:15px;
+
+}
+
+.search-cart{
+
+background:#2E7D32;
+
+color:white;
+
+padding:6px 12px;
+
+border-radius:6px;
+
+text-decoration:none;
+
+}
+
+.search-item:hover{
+
+background:#f7fff7;
+
+}
+.logo a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+}
+
+.site-logo{
+    width: 55px;
+    height:55px;
+    object-fit:contain;
+}
+
+.logo span{
+    font-size:28px;
+    font-weight:700;
+    color:white;
+}
