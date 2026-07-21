@@ -143,10 +143,33 @@ a:hover {
     min-height: 80px;
 }
 
-.logo {
-    color: #fff;
-    font-size: 1.4rem;
-    font-weight: 800;
+.logo a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+}
+
+.site-logo{
+    width: 85px;
+    height:85px;
+    object-fit:contain;
+}
+
+.logo span{
+    font-size:28px;
+    font-weight:700;
+    color:white;
+}
+.site-logo{
+    width:85px;
+    height:85px;
+    object-fit:contain;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
+    
+}
+.logo-box{
+    border:2px solid #ffffff;
 }
 
 .nav-links {
@@ -804,22 +827,4 @@ text-decoration:none;
 
 background:#f7fff7;
 
-}
-.logo a{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    text-decoration:none;
-}
-
-.site-logo{
-    width: 55px;
-    height:55px;
-    object-fit:contain;
-}
-
-.logo span{
-    font-size:28px;
-    font-weight:700;
-    color:white;
 }
