@@ -4,9 +4,7 @@ include "includes/navbar.php";
 ?>
 <main>
     <section class="hero">
-        <video class="hero-video" autoplay muted loop playsinline>
-            <source src="<?php echo $root_url; ?>/assets/videos/hero.mp4" type="video/mp4">
-        </video>
+       <video id="heroVideo" class="hero-video" autoplay muted playsinline></video>
         <div class="hero-content container">
             <span>Fresh Fruits Delivered Daily</span>
             <h1>Fresh Harvest fruits and juices for a healthier, happier life.</h1>
