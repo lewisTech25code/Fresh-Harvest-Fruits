@@ -1,63 +1,70 @@
 <?php
 require_once "includes/db.php";
-session_start();
 $conn = db_connect();
-// Add product to cart
-if (isset($_GET['id'])) {
-
-    $id = (int)$_GET['id'];
-
-    if (!isset($_SESSION['cart'])) {
-        $_SESSION['cart'] = [];
-    }
-
-    if (isset($_SESSION['cart'][$id])) {
-        $_SESSION['cart'][$id]++;
-    } else {
-        $_SESSION['cart'][$id] = 1;
-    }
-
-    header("Location: cart.php");
-    exit;
-}
 $cart = $_SESSION['cart'] ?? [];
 $message = '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['update_cart']) && !empty($_POST['qty']) && is_array($_POST['qty'])) {
-        foreach ($_POST['qty'] as $product_id => $quantity) {
-            $id = intval($product_id);
-            $quantity = max(0, intval($quantity));
-            if ($quantity === 0) {
-                unset($cart[$id]);
-            } else {
-                $cart[$id] = $quantity;
+
+    if (!csrf_verify()) {
+
+        $message = "Your session expired. Please try again.";
+
+    } else {
+
+        if (isset($_POST['update_cart']) && !empty($_POST['qty']) && is_array($_POST['qty'])) {
+
+            foreach ($_POST['qty'] as $product_id => $quantity) {
+                $product_id = intval($product_id);
+                $quantity = max(0, intval($quantity));
+
+                if ($quantity === 0) {
+                    $stmt = mysqli_prepare($conn, "DELETE FROM cart_items WHERE user_id = ? AND product_id = ?");
+                    mysqli_stmt_bind_param($stmt, "ii", $user_id, $product_id);
+                } else {
+                    $stmt = mysqli_prepare($conn, "UPDATE cart_items SET quantity = ? WHERE user_id = ? AND product_id = ?");
+                    mysqli_stmt_bind_param($stmt, "iii", $quantity, $user_id, $product_id);
+                }
+                mysqli_stmt_execute($stmt);
             }
+
+            header('Location: cart.php');
+            exit;
         }
-        $_SESSION['cart'] = $cart;
-        header('Location: cart.php');
-        exit;
-    }
-    if (isset($_POST['remove_item'])) {
-        $id = intval($_POST['remove_item']);
-        unset($cart[$id]);
-        $_SESSION['cart'] = $cart;
-        header('Location: cart.php');
-        exit;
+
+        if (isset($_POST['remove_item'])) {
+            $product_id = intval($_POST['remove_item']);
+            $stmt = mysqli_prepare($conn, "DELETE FROM cart_items WHERE user_id = ? AND product_id = ?");
+            mysqli_stmt_bind_param($stmt, "ii", $user_id, $product_id);
+            mysqli_stmt_execute($stmt);
+
+            header('Location: cart.php');
+            exit;
+        }
     }
 }
+
+// Fetch this user's cart, joined with live product info (price, name)
 $cart_items = [];
 $total = 0;
-if (!empty($cart)) {
-    $product_ids = implode(',', array_map('intval', array_keys($cart)));
-    $result = mysqli_query($conn, "SELECT * FROM products WHERE id IN ($product_ids)");
-    while ($product = mysqli_fetch_assoc($result)) {
-        $quantity = $cart[$product['id']];
-        $product['quantity'] = $quantity;
-        $product['subtotal'] = $product['price'] * $quantity;
-        $total += $product['subtotal'];
-        $cart_items[] = $product;
-    }
+
+$stmt = mysqli_prepare($conn,
+    "SELECT ci.quantity, p.id, p.product_name, p.price
+     FROM cart_items ci
+     JOIN products p ON p.id = ci.product_id
+     WHERE ci.user_id = ?
+     ORDER BY p.product_name ASC"
+);
+mysqli_stmt_bind_param($stmt, "i", $user_id);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+
+while ($row = mysqli_fetch_assoc($result)) {
+    $row['subtotal'] = $row['price'] * $row['quantity'];
+    $total += $row['subtotal'];
+    $cart_items[] = $row;
 }
+
 include "includes/header.php";
 include "includes/navbar.php";
 ?>
@@ -67,6 +74,11 @@ include "includes/navbar.php";
             <span>Shopping Cart</span>
             <h2>Your selected fruits and juices</h2>
         </div>
+
+        <?php if ($message): ?>
+            <div class="form-error"><?php echo htmlspecialchars($message); ?></div>
+        <?php endif; ?>
+
         <?php if (empty($cart_items)): ?>
             <div class="card card-vertical">
                 <h3>Your cart is empty.</h3>
@@ -75,6 +87,7 @@ include "includes/navbar.php";
             </div>
         <?php else: ?>
             <form method="post" action="cart.php" class="card card-vertical">
+                <?php csrf_field(); ?>
                 <table class="admin-table">
                     <thead>
                         <tr>
@@ -88,7 +101,7 @@ include "includes/navbar.php";
                     <tbody>
                         <?php foreach ($cart_items as $item): ?>
                             <tr>
-                                <td><?php echo escape($item['product_name']); ?></td>
+                                <td><?php echo escape($item['name']); ?></td>
                                 <td>$<?php echo number_format($item['price'], 2); ?></td>
                                 <td><input type="number" name="qty[<?php echo escape($item['id']); ?>]" value="<?php echo escape($item['quantity']); ?>" min="0" style="width:70px; padding:0.6rem; border-radius:14px; border:1px solid rgba(46,125,50,0.18);"></td>
                                 <td>$<?php echo number_format($item['subtotal'], 2); ?></td>
@@ -100,7 +113,7 @@ include "includes/navbar.php";
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap: wrap; margin-top:1.5rem;">
                     <button class="btn btn-secondary" type="submit" name="update_cart">Update Cart</button>
                     <div style="text-align:right;">
-                        <p><strong>Subtotal:</strong> $<?php echo number_format($total, 2); ?></p>
+                        <p><strong>Subtotal:</strong> Ksh <?php echo number_format($total, 2); ?></p>
                         <a class="btn" href="checkout.php">Proceed to Checkout</a>
                     </div>
                 </div>
