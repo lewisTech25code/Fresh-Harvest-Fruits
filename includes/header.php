@@ -1,5 +1,5 @@
 <?php
-$root_url = '/freshharvest';
+$root_url = '/Fresh-Harvest-Fruits';
 require_once __DIR__ . '/db.php';
 $currentUser = current_user();
 ?>

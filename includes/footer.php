@@ -7,11 +7,11 @@
         <div>
             <h3>Quick Links</h3>
             <ul>
-                <li><a href="/freshharvest/index.php">Home</a></li>
-                <li><a href="/freshharvest/about.php">About</a></li>
-                <li><a href="/freshharvest/products.php">Products</a></li>
-                <li><a href="/freshharvest/services.php">Services</a></li>
-                <li><a href="/freshharvest/contact.php">Contact</a></li>
+                <li><a href="/Fresh-Harvest-Fruits/index.php">Home</a></li>
+                <li><a href="/Fresh-Harvest-Fruits/about.php">About</a></li>
+                <li><a href="/Fresh-Harvest-Fruits/products.php">Products</a></li>
+                <li><a href="/Fresh-Harvest-Fruits/services.php">Services</a></li>
+                <li><a href="/Fresh-Harvest-Fruits/contact.php">Contact</a></li>
             </ul>
         </div>
         <div>

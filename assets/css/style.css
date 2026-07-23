@@ -75,6 +75,12 @@ p {
     margin: 0;
 }
 
+/* ---------------------------------------------
+   Buttons
+   Primary  -> solid green bg, white text   (contrast ~4.6:1, passes AA)
+   Outline  -> transparent bg, green border/text, fills green on hover
+   Secondary-> light surface bg, dark text  (contrast ~10:1)
+   --------------------------------------------- */
 .btn,
 button {
     display: inline-flex;
@@ -84,26 +90,27 @@ button {
     border: none;
     border-radius: 999px;
     padding: 0.95rem 1.8rem;
-    background: var(--accent);
-    color: orangered;
+    background: var(--primary);
+    color: #ffffff;
     cursor: pointer;
     transition: transform 0.24s ease, filter 0.24s ease, background 0.24s ease;
 }
 
 .btn:hover,
 button:hover {
+    background: var(--primary-strong);
     transform: translateY(1px);
-    filter: brightness(1.05);
 }
 
 .btn-outline {
-    background: orange;
-    border: 1px solid rgba(255, 152, 0, 0.3);
-    color: orange;
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
 }
 
 .btn-outline:hover {
-    background: greenyellow;
+    background: var(--primary);
+    color: #ffffff;
 }
 
 .btn-secondary {
@@ -112,7 +119,17 @@ button:hover {
 }
 
 .btn-secondary:hover {
-    background:orange;
+    background: var(--border);
+}
+
+/* Accent variant - use sparingly for standout CTAs (e.g. "Order Now") */
+.btn-accent {
+    background: var(--accent);
+    color: var(--text); /* dark text on orange for readable contrast (~8:1) */
+}
+
+.btn-accent:hover {
+    filter: brightness(0.94);
 }
 
 input:focus,
@@ -143,33 +160,28 @@ a:hover {
     min-height: 80px;
 }
 
-.logo a{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    text-decoration:none;
+.logo a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
 }
 
-.site-logo{
+.site-logo {
     width: 85px;
-    height:85px;
-    object-fit:contain;
+    height: 85px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
 }
 
-.logo span{
-    font-size:28px;
-    font-weight:700;
-    color:white;
+.logo span {
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
 }
-.site-logo{
-    width:85px;
-    height:85px;
-    object-fit:contain;
-    filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
-    
-}
-.logo-box{
-    border:2px solid #ffffff;
+
+.logo-box {
+    border: 2px solid #ffffff;
 }
 
 .nav-links {
@@ -226,15 +238,15 @@ a:hover {
     pointer-events: none;
 }
 
-.hero-video{
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    z-index:0;
-    opacity:0.5;
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.5;
 }
 
 .hero-content {
@@ -268,13 +280,17 @@ a:hover {
     min-width: 180px;
 }
 
+/* Hero sits over a photo/video, so its outline button needs its own
+   white-on-transparent treatment rather than the page-wide green outline */
 .hero-actions .btn-outline {
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     color: #fff;
+    background: rgba(0, 0, 0, 0.15);
 }
 
 .hero-actions .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
 }
 
 .hero-content span {
@@ -510,7 +526,7 @@ textarea {
     height: 52px;
     border-radius: 50%;
     background: var(--accent);
-    color: #fff;
+    color: var(--text); /* dark icon/text on orange for contrast */
     display: grid;
     place-items: center;
     box-shadow: 0 20px 40px rgba(0,0,0,0.2);
@@ -668,6 +684,69 @@ textarea {
     box-shadow: none;
 }
 
+.search-area {
+    position: relative;
+    width: 380px;
+}
+
+.search-area input {
+    width: 100%;
+    padding: 11px 15px;
+    border-radius: 30px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+#searchResults {
+    display: none;
+    position: absolute;
+    top: 48px;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+    z-index: 999;
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.search-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 12px;
+}
+
+.search-details {
+    flex: 1;
+}
+
+.search-details h5 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.search-cart {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.search-item:hover {
+    background: #f7fff7;
+}
+
 @media (max-width: 960px) {
     .grid-4,
     .grid-3,
@@ -720,111 +799,4 @@ textarea {
     .nav-toggle {
         display: inline-flex;
     }
-}
-.search-area{
-
-position:relative;
-
-width:380px;
-
-}
-
-.search-area input{
-
-width:100%;
-
-padding:11px 15px;
-
-border-radius:30px;
-
-border:1px solid #ddd;
-
-outline:none;
-
-}
-
-#searchResults{
-
-display:none;
-
-position:absolute;
-
-top:48px;
-
-left:0;
-
-width:100%;
-
-background:#fff;
-
-border-radius:10px;
-
-box-shadow:0 5px 20px rgba(0,0,0,.15);
-
-z-index:999;
-
-max-height:450px;
-
-overflow-y:auto;
-
-}
-
-.search-item{
-
-display:flex;
-
-align-items:center;
-
-padding:12px;
-
-border-bottom:1px solid #eee;
-
-}
-
-.search-item img{
-
-width:60px;
-
-height:60px;
-
-border-radius:8px;
-
-object-fit:cover;
-
-margin-right:12px;
-
-}
-
-.search-details{
-
-flex:1;
-
-}
-
-.search-details h5{
-
-margin:0;
-
-font-size:15px;
-
-}
-
-.search-cart{
-
-background:#2E7D32;
-
-color:white;
-
-padding:6px 12px;
-
-border-radius:6px;
-
-text-decoration:none;
-
-}
-
-.search-item:hover{
-
-background:#f7fff7;
-
 }

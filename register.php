@@ -1,5 +1,6 @@
 <?php
 require_once "includes/db.php";
+require_once "includes/csrf.php";
 
 $conn = db_connect();
 
@@ -23,79 +24,84 @@ $phone = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $fullname = trim($_POST['fullname']);
-    $email = trim($_POST['email']);
-    $phone = trim($_POST['phone']);
-    $password = $_POST['password'];
-    $confirm = $_POST['confirm_password'];
+    if (!csrf_verify()) {
 
-    if (empty($fullname) || empty($email) || empty($password)) {
+        $errors[] = "Your session expired. Please try again.";
 
-        $errors[] = "Please fill in all required fields.";
+    } else {
 
-    }
+        $fullname = trim($_POST['fullname']);
+        $email = trim($_POST['email']);
+        $phone = trim($_POST['phone']);
+        $password = $_POST['password'];
+        $confirm = $_POST['confirm_password'];
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        if (empty($fullname) || empty($email) || empty($password)) {
 
-        $errors[] = "Invalid email address.";
+            $errors[] = "Please fill in all required fields.";
 
-    }
+        }
 
-    if (strlen($password) < 6) {
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
-        $errors[] = "Password must be at least 6 characters.";
+            $errors[] = "Invalid email address.";
 
-    }
+        }
 
-    if ($password != $confirm) {
+        if (strlen($password) < 8) {
 
-        $errors[] = "Passwords do not match.";
+            $errors[] = "Password must be at least 8 characters.";
 
-    }
+        }
 
-    // Check existing email
-    $check = mysqli_prepare($conn, "SELECT id FROM users WHERE email=? LIMIT 1");
-    mysqli_stmt_bind_param($check, "s", $email);
-    mysqli_stmt_execute($check);
-    $result = mysqli_stmt_get_result($check);
+        if ($password != $confirm) {
 
-    if (mysqli_num_rows($result) > 0) {
+            $errors[] = "Passwords do not match.";
 
-        $errors[] = "Email already exists.";
+        }
 
-    }
+        if (empty($errors)) {
 
-    if (empty($errors)) {
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = mysqli_prepare($conn,
+                "INSERT INTO users(fullname,email,phone,password,role)
+                 VALUES(?,?,?,?,?)");
 
-        $stmt = mysqli_prepare($conn,
-            "INSERT INTO users(fullname,email,phone,password,role)
-             VALUES(?,?,?,?,?)");
+            $role = "customer";
 
-        $role = "customer";
+            mysqli_stmt_bind_param(
+                $stmt,
+                "sssss",
+                $fullname,
+                $email,
+                $phone,
+                $hashedPassword,
+                $role
+            );
 
-        mysqli_stmt_bind_param(
-            $stmt,
-            "sssss",
-            $fullname,
-            $email,
-            $phone,
-            $hashedPassword,
-            $role
-        );
+            // Rely on a UNIQUE constraint on users.email (see note below)
+            // rather than a separate SELECT-then-INSERT, which avoids the
+            // race condition where two signups with the same email could
+            // both pass a prior existence check.
+            if (mysqli_stmt_execute($stmt)) {
 
-        if (mysqli_stmt_execute($stmt)) {
+                $_SESSION['success'] =
+                    "Account created successfully. Please login.";
 
-            $_SESSION['success'] =
-                "Account created successfully. Please login.";
+                header("Location: login.php");
+                exit;
 
-            header("Location: login.php");
-            exit;
+            } elseif (mysqli_errno($conn) == 1062) {
+                // 1062 = MySQL duplicate-entry error code
 
-        } else {
+                $errors[] = "Email already exists.";
 
-            $errors[] = "Registration failed. Please try again.";
+            } else {
+
+                $errors[] = "Registration failed. Please try again.";
+
+            }
 
         }
 
@@ -134,6 +140,8 @@ include "includes/navbar.php";
 <?php endif; ?>
 
 <form method="POST">
+
+<?php csrf_field(); ?>
 
 <label>Full Name *</label>
 
