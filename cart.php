@@ -1,6 +1,25 @@
 <?php
 require_once "includes/db.php";
+session_start();
 $conn = db_connect();
+// Add product to cart
+if (isset($_GET['id'])) {
+
+    $id = (int)$_GET['id'];
+
+    if (!isset($_SESSION['cart'])) {
+        $_SESSION['cart'] = [];
+    }
+
+    if (isset($_SESSION['cart'][$id])) {
+        $_SESSION['cart'][$id]++;
+    } else {
+        $_SESSION['cart'][$id] = 1;
+    }
+
+    header("Location: cart.php");
+    exit;
+}
 $cart = $_SESSION['cart'] ?? [];
 $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -69,7 +88,7 @@ include "includes/navbar.php";
                     <tbody>
                         <?php foreach ($cart_items as $item): ?>
                             <tr>
-                                <td><?php echo escape($item['name']); ?></td>
+                                <td><?php echo escape($item['product_name']); ?></td>
                                 <td>$<?php echo number_format($item['price'], 2); ?></td>
                                 <td><input type="number" name="qty[<?php echo escape($item['id']); ?>]" value="<?php echo escape($item['quantity']); ?>" min="0" style="width:70px; padding:0.6rem; border-radius:14px; border:1px solid rgba(46,125,50,0.18);"></td>
                                 <td>$<?php echo number_format($item['subtotal'], 2); ?></td>

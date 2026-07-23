@@ -197,9 +197,8 @@ include "includes/navbar.php";
             <span>Visit Us</span>
             <h2>Our production and delivery hub</h2>
         </div>
-        <div class="map-card">
-            <iframe src="https://maps.google.com/maps?q=Fresh%20Harvest%20Fruits%20%26%20Juice&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
-        </div>
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3038.296495118702!2d36.87847397496577!3d-1.3333820986539733!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f120fbfc1b96f%3A0xbe9296399fd4178d!2sKeitt%20Exporters%20Ltd!5e1!3m2!1sen!2ske!4v1784804055399!5m2!1sen!2ske" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
     </section>
 </main>
 <?php include "includes/footer.php"; ?>

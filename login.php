@@ -10,11 +10,17 @@ if (!$conn) {
 
 // If already logged in
 if (isset($_SESSION['user'])) {
-    if ($_SESSION['user']['role'] === 'admin') {
+
+    if ($_SESSION['user']['role'] == 'admin') {
+
         header("Location: admin/dashboard.php");
+
     } else {
-        header("Location: customer/dashboard.php");
+
+        header("Location: profile.php");
+
     }
+
     exit;
 }
 
@@ -74,27 +80,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            // Role redirect
-            if ($user['role'] === 'admin') {
+         // Redirect according to role
+if ($user['role'] == 'admin') {
 
-    // Temporary until admin dashboard is built
-    header("Location: profile.php");
+    header("Location: admin/dashboard.php");
+    exit;
 
 } else {
 
     header("Location: profile.php");
+    exit;
+
+}
+} else {
+
+    $errors[] = "Invalid email or password.";
 
 }
 
-exit;
-
-        } else {
-
-            $errors[] = "Invalid email or password.";
-
-        }
-
-    }
+}
 
 }
 

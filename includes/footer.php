@@ -16,24 +16,25 @@
         </div>
         <div>
             <h3>Contact</h3>
-            <p>Phone: +254742527776</p>
-            <p>Email: hello@ KEITT EXPORTERS LTD.com</p>
-            <p>WhatsApp: +254757258924
+            <p>Phone: +254 20 2338176</p>
+            <p>Email:  info@keitt.co.ke</p>
+            <p>WhatsApp: +254 20 2338176
             </p>
-            <p>Mon - Fri: 7:00 AM - 10:00 PM</p>
+            <p>Mon - Fri: 9:00 AM - 5:00 PM</p>
         </div>
         <div>
             <h3>Follow Us</h3>
             <ul>
-                <li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li>
-                <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-                <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
-                <li><a href="#"><i class="fab fa-linkedin-in"></i> LinkedIn</a></li>
+                <li><a href="https://share.google/M5smc0KpXVOCRB7bZ"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                <li><a href="https://share.google/GbCQcDYUukl08jtYa"><i class="fab fa-instagram"></i> Instagram</a></li>
+                <li><a href="https://share.google/sCGMBdUetmkarNDa4"><i class="fab fa-twitter"></i> Twitter</a></li>
+                <li><a href="https://share.google/rqxUcjMSFUkJS7kwY"><i class="fab fa-linkedin-in"></i> LinkedIn</a></li>
             </ul>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>© 2026 KEITT EXPORTERS LTD. All rights reserved.</p>
+        <p> Keitt Complex, Old Mombasa Road, Embakasi East, Nairobi</p>
+        <p>© 2026 KEITT EXPORTERS LTD. All rights reserved. By LewisM</p>
     </div>
 </footer>
 <div class="floating-chat" onclick="openWhatsApp()" title="Chat on WhatsApp">

@@ -25,6 +25,11 @@ function escape($value) {
 function is_logged_in() {
     return isset($_SESSION['user']);
 }
+function is_admin() {
+    return isset($_SESSION['user']) &&
+           isset($_SESSION['user']['role']) &&
+           $_SESSION['user']['role'] === 'admin';
+}
 
 // Get current logged-in user
 function current_user() {
